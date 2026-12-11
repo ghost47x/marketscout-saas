@@ -112,3 +112,17 @@ Computer Science and Information Engineering Student
 - AI-powered product recommendations
 - Production payment integration
 
+## Screenshots & Deployment
+
+### MarketScout Dashboard
+![Dashboard](screenshots/dashboard-preview.png)
+
+### FastAPI Backend Running Locally
+![Backend Server](screenshots/backend-running.png)
+
+### REST API Documentation
+![Swagger API](screenshots/fastapi-docs.png)
+
+### Successful Vercel Deployment
+![Vercel Deployment](screenshots/vercel-deployed.png)
+
