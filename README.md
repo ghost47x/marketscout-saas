@@ -112,17 +112,59 @@ Computer Science and Information Engineering Student
 - AI-powered product recommendations
 - Production payment integration
 
-## Screenshots & Deployment
 
-### MarketScout Dashboard
-![Dashboard](screenshots/dashboard-preview.png)
+## Screenshots and Deployment
 
-### FastAPI Backend Running Locally
-![Backend Server](screenshots/backend-running.png)
+### 1. MarketScout Dashboard
 
-### REST API Documentation
-![Swagger API](screenshots/fastapi-docs.png)
+Interactive product research dashboard featuring market
+analytics, product exploration and profitability tools.
 
-### Successful Vercel Deployment
-![Vercel Deployment](screenshots/vercel-deployed.png)
+<p align="center">
+  <img width="850" alt="MarketScout Dashboard"
+  src="https://github.com/user-attachments/assets/e73b2cf3-f887-4478-b517-fb3514cd9a36" />
+</p>
+
+---
+
+### 2. FastAPI Backend
+
+FastAPI backend running successfully in the local
+development environment.
+
+<p align="center">
+  <img width="750" alt="FastAPI Backend Running"
+  src="https://github.com/user-attachments/assets/682decae-c236-4062-b42f-dcf8cffdd1c1" />
+</p>
+
+---
+
+### 3. REST API Documentation
+
+Interactive Swagger documentation for testing and
+exploring the backend API endpoints.
+
+<p align="center">
+  <img width="900" alt="FastAPI Swagger Documentation"
+  src="https://github.com/user-attachments/assets/7fb5f948-4c88-4e0a-9302-3664e70d2de0" />
+</p>
+
+[Explore the Live API](https://marketscout-saas.onrender.com/docs)
+
+---
+
+### 4. Production Deployment
+
+Successful frontend deployment to Vercel, connected
+to a FastAPI backend hosted on Render and a
+Supabase PostgreSQL database.
+
+<p align="center">
+  <img width="550" alt="Successful Vercel Deployment"
+  src="https://github.com/user-attachments/assets/f775f251-d75f-4e18-90c9-e4d5b7791eb2" />
+</p>
+
+[Visit MarketScout](https://marketscout-saas.vercel.app/)
+
+---
 
