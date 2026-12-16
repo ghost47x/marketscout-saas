@@ -19,6 +19,11 @@ import ProductExplorer, {
 } from "@/components/ProductExplorer";
 
 
+// The Render backend can take 1-2 minutes to wake up, so give the
+// dashboard enough time to wait for it instead of failing early.
+export const maxDuration = 180;
+
+
 // Fetch protected product data
 async function getProducts(
   accessToken: string
