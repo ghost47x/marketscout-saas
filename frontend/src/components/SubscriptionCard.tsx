@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Crown, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import UpgradeButton from "@/components/UpgradeButton";
+import { apiFetch } from "@/lib/api";
 
 type Subscription = {
   plan: string;
@@ -13,8 +14,6 @@ type Subscription = {
   current_period_end?: string;
   cancel_at_period_end?: boolean;
 };
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 async function billingRequest(
   endpoint: string,
@@ -30,18 +29,17 @@ async function billingRequest(
     throw new Error("Not authenticated");
   }
 
-  const response = await fetch(
-    `${API_URL}/api/billing/${endpoint}`,
+  const response = await apiFetch(
+    `/api/billing/${endpoint}`,
     {
       method,
-      cache: "no-store",
       headers: {
         Authorization: `Bearer ${session.access_token}`,
       },
     }
   );
 
-  const data = await response.json();
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(

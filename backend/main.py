@@ -24,18 +24,28 @@ app.include_router(billing_router)
 
 
 # CORS configuration
-FRONTEND_URL = os.getenv(
-    "FRONTEND_URL",
-    "http://localhost:3000"
-).rstrip("/")
+# FRONTEND_URL may hold one URL or a comma-separated list.
+FRONTEND_URLS = [
+    url.strip().rstrip("/")
+    for url in os.getenv(
+        "FRONTEND_URL",
+        "https://marketscout-saas.vercel.app"
+    ).split(",")
+    if url.strip()
+]
+
+ALLOWED_ORIGINS = list(dict.fromkeys([
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://marketscout-saas.vercel.app",
+    *FRONTEND_URLS,
+]))
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        FRONTEND_URL
-    ],
+    allow_origins=ALLOWED_ORIGINS,
+    # Vercel preview deployments of this project
+    allow_origin_regex=r"https://marketscout-saas(-[a-z0-9-]+)?\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

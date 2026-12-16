@@ -27,10 +27,11 @@ router = APIRouter(
 
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
 STRIPE_PRICE_ID = os.getenv("STRIPE_PRICE_ID", "")
+# FRONTEND_URL may be a comma-separated list; Stripe redirects use the first.
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:3000"
-).rstrip("/")
+).split(",")[0].strip().rstrip("/")
 
 
 # Create Checkout with duplicate protection

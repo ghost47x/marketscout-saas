@@ -1,7 +1,6 @@
 
 import { createClient } from "@/lib/supabase/client";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+import { apiFetch } from "@/lib/api";
 
 async function request(
   path: string,
@@ -17,11 +16,10 @@ async function request(
     throw new Error("Please sign in again.");
   }
 
-  const response = await fetch(
-    `${API_URL}${path}`,
+  const response = await apiFetch(
+    path,
     {
       method,
-      cache: "no-store",
       headers: {
         Authorization: `Bearer ${session.access_token}`,
       },
