@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { Crown, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { apiFetch } from "@/lib/api";
 
 export default function UpgradeButton() {
   const [loading, setLoading] = useState(false);
@@ -25,8 +26,8 @@ export default function UpgradeButton() {
         return;
       }
 
-      const response = await fetch(
-       `${process.env.NEXT_PUBLIC_API_URL}/api/billing/checkout`,
+      const response = await apiFetch(
+        "/api/billing/checkout",
         {
           method: "POST",
           headers: {
@@ -35,7 +36,7 @@ export default function UpgradeButton() {
         }
       );
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
         throw new Error(

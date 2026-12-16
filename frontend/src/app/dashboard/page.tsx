@@ -12,6 +12,7 @@ import { connection } from "next/server";
 import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
+import { apiFetch } from "@/lib/api";
 import LogoutButton from "@/components/LogoutButton";
 import ProductExplorer, {
   type Product,
@@ -22,10 +23,9 @@ import ProductExplorer, {
 async function getProducts(
   accessToken: string
 ): Promise<Product[]> {
-  const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/api/products`,
+  const response = await apiFetch(
+    "/api/products",
     {
-      cache: "no-store",
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -33,6 +33,11 @@ async function getProducts(
   );
 
   if (!response.ok) {
+    console.error(
+      "Failed to fetch products",
+      response.status,
+      await response.text().catch(() => "")
+    );
     throw new Error("Failed to fetch products");
   }
 
@@ -45,10 +50,9 @@ async function getProStatus(
   accessToken: string
 ): Promise<boolean | null> {
   try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/api/billing/status`,
+    const response = await apiFetch(
+      "/api/billing/status",
       {
-        cache: "no-store",
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -104,15 +108,24 @@ async function DashboardContent() {
   let error = false;
 
   // Verify membership
-  const isPro = await getProStatus(
-    session.access_token
-  );
+  const [proResult, productsResult] =
+    await Promise.allSettled([
+      getProStatus(session.access_token),
+      getProducts(session.access_token),
+    ]);
 
-  try {
-    products = await getProducts(
-      session.access_token
+  const isPro =
+    proResult.status === "fulfilled"
+      ? proResult.value
+      : null;
+
+  if (productsResult.status === "fulfilled") {
+    products = productsResult.value;
+  } else {
+    console.error(
+      "Dashboard products error",
+      productsResult.reason
     );
-  } catch {
     error = true;
   }
 
