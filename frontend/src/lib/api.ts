@@ -2,7 +2,7 @@
 //
 // The backend runs on Render's free tier, which puts the service to sleep
 // after ~15 minutes without traffic. The first request after that can take
-// up to about a minute while the instance wakes up, and during that time
+// one to two minutes while the instance wakes up, and during that time
 // Render answers with 502/503/504 or a loading page instead of JSON. These
 // helpers retry those responses so the dashboard does not show
 // "API unavailable" just because the server was asleep.
@@ -48,8 +48,8 @@ export async function apiFetch(
   options: ApiFetchOptions = {}
 ): Promise<Response> {
   const {
-    wakeTimeoutMs = 75_000,
-    attemptTimeoutMs = 20_000,
+    wakeTimeoutMs = 150_000,
+    attemptTimeoutMs = 30_000,
     ...init
   } = options;
 
